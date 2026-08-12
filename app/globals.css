@@ -3,6 +3,9 @@
 :root {
   --background: #050505;
   --foreground: #f5f5f5;
+  --accent: #28c43a;         /* softer, dimmer green replacing #39ff14 */
+  --accent-dim: rgba(40, 196, 58, 0.18);
+  --accent-glow: rgba(40, 196, 58, 0.22);
 }
 
 @theme inline {
@@ -21,6 +24,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 15px;   /* slightly smaller base */
 }
 
 body {
@@ -43,7 +47,7 @@ body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -51,18 +55,19 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #39ff14;
+  background: var(--accent);
   border-radius: 6px;
+  opacity: 0.7;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #39ff14;
-  opacity: 0.8;
+  background: var(--accent);
+  opacity: 1;
 }
 
 /* Link hover styles */
 a:hover {
-  color: #39ff14;
+  color: var(--accent);
 }
 
 /* Ensure transition works for links */
@@ -76,6 +81,67 @@ button {
 }
 
 button:hover {
-  background-color: #39ff14;
+  background-color: var(--accent);
   color: #050505;
+}
+
+/* Photography & Videography Cinematic Enhancements */
+@keyframes shutterSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.03); }
+}
+
+@keyframes recordRecPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.animate-shutter {
+  animation: shutterSpin 12s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-rec-pulse {
+  animation: recordRecPulse 1.5s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(18, 18, 18, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(40, 196, 58, 0.12);
+}
+
+.glass-card:hover {
+  border-color: rgba(40, 196, 58, 0.35);
+  box-shadow: 0 0 20px rgba(40, 196, 58, 0.1);
+}
+
+.neon-glow-text {
+  text-shadow: 0 0 10px rgba(40, 196, 58, 0.25);
+}
+
+.neon-border {
+  box-shadow: 0 0 12px rgba(40, 196, 58, 0.2);
+}
+
+/* Film grain effect overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 4px 4px;
 }
